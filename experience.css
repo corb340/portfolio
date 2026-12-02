@@ -215,3 +215,16 @@
     display:none;
   }
 }
+
+/* CCNA — certification autonome sur l’axe principal */
+.timeline-row.certification-standalone::before{display:none}
+.certification-standalone .certification-strip{margin-left:0;grid-template-columns:58px minmax(0,1fr) auto;align-items:start}
+.ccna-content h3{margin:0 0 5px;color:#eaf1f6;font-size:19px;line-height:1.3}
+.ccna-content>small{color:#a1afbc;font-size:11px}
+.ccna-content p{margin:10px 0 0;color:#aeb9c4;font-size:12px;line-height:1.6}
+.ccna-content .timeline-tags{padding-top:12px}
+.ccna-link{display:inline-block;margin-top:14px;color:#8bed3f;font-size:11px;font-weight:600}
+.ccna-link:hover{text-decoration:underline}
+.ccna-logo{max-width:110px;max-height:62px;align-self:center}
+@media(max-width:900px){.timeline-row.certification-standalone .timeline-date{padding:0}.certification-standalone .certification-strip{grid-template-columns:54px minmax(0,1fr)}.ccna-logo{grid-column:2;justify-self:start;margin-left:0}}
+@media(max-width:620px){.certification-standalone .certification-strip{grid-template-columns:minmax(0,1fr)}.ccna-logo{grid-column:1}.ccna-content h3{font-size:17px}}

@@ -277,7 +277,8 @@
             <li><i></i>PJPT <small>TCM Security</small></li>
             <li><i></i>PJMR <small>TCM Security</small></li>
             <li><i></i>Fortinet Certified Fundamentals</li>
-            <li class="muted"><i></i>En préparation : CCNA, Security+</li>
+            <li><i></i>CCNA</li>
+            <li class="muted"><i></i>En préparation : Security+</li>
           </ul>
           <a class="violet-link" href="certifications.html">Voir plus de détails sur mes certifications →</a>
         </article>
@@ -294,29 +295,46 @@
   <h3>COMPÉTENCES CLÉS</h3>
 </div>
           <div class="tags">
-            <span>SIEM — Splunk, ELK, Wazuh</span>
-            <span>Réseau — Cisco, Wireshark, Zeek</span>
-            <span>Forensics — Volatility, Autopsy</span>
-            <span>Scripting — Python, PowerShell, Bash</span>
-            <span>Windows / Linux</span>
-            <span>OPNsense</span>
+            <span>Analyser les besoins du client</span>
+            <span>Analyser les besoins d'un projet</span>
+            <span>Concevoir des solutions techniques</span>
+            <span>Concevoir l'architecture d'un système d'informations</span>
+            <span>Définir les caractéristiques techniques d'un produit</span>
+            <span>Mettre à jour une documentation technique</span>
+            <span>Répondre à un appel d'offre</span>
+            <span>Préconiser des actions préventives ou curatives</span></span>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section small" id="realisations">
+    <section class="section small" id="realisations" aria-labelledby="tools-title">
       <div class="container tools">
-        <strong>TECHNOLOGIES<br>&amp; OUTILS</strong>
-        <span>CISCO</span>
-        <span>OPNsense</span>
-        <span>WINDOWS</span>
-        <span>LINUX</span>
-        <span>splunk&gt;</span>
-        <span>WAZUH</span>
-        <span>PYTHON</span>
-        <span>PowerShell</span>
-        <small>et bien d’autres…</small>
+        <div class="tools-heading">
+          <h2 id="tools-title">TECHNOLOGIES<br>&amp; OUTILS</h2>
+        </div>
+        <div class="tools-window">
+          <div class="tools-track">
+            <ul class="tools-group">
+                <li class="tech-chip" title="Cisco"><img src="assets/techtools/cisco.png" alt="Cisco" decoding="async"></li>
+                <li class="tech-chip" title="Fortinet"><img src="assets/techtools/fortinet.png" alt="Fortinet" decoding="async"></li>
+                <li class="tech-chip" title="OPNsense"><img src="assets/techtools/opnsense.png" alt="OPNsense" decoding="async"></li>
+                <li class="tech-chip" title="Wireshark"><img src="assets/techtools/wireshark.png" alt="Wireshark" decoding="async"></li>
+                <li class="tech-chip" title="Zeek"><img src="assets/techtools/zeek.png" alt="Zeek" decoding="async"></li>
+                <li class="tech-chip" title="Splunk"><img src="assets/techtools/splunk.png" alt="Splunk" decoding="async"></li>
+                <li class="tech-chip" title="Wazuh"><img src="assets/techtools/wazuh.png" alt="Wazuh" decoding="async"></li>
+                <li class="tech-chip" title="Volatility"><img src="assets/techtools/volatility.png" alt="Volatility" decoding="async"></li>
+                <li class="tech-chip" title="Autopsy"><img src="assets/techtools/autopsy.png" alt="Autopsy" decoding="async"></li>
+                <li class="tech-chip" title="Microsoft Azure"><img src="assets/techtools/azure.png" alt="Microsoft Azure" decoding="async"></li>
+                <li class="tech-chip" title="VMware"><img src="assets/techtools/vmware.png" alt="VMware" decoding="async"></li>
+                <li class="tech-chip" title="EVE-NG"><img src="assets/techtools/eve-ng.png" alt="EVE-NG" decoding="async"></li>
+                <li class="tech-chip" title="Windows"><img src="assets/techtools/windows.svg" alt="Windows" decoding="async"></li>
+                <li class="tech-chip" title="Linux"><img src="assets/techtools/linux.png" alt="Linux" decoding="async"></li>
+                <li class="tech-chip" title="Python"><img src="assets/techtools/python.png" alt="Python" decoding="async"></li>
+                <li class="tech-chip" title="Bash"><img src="assets/techtools/bash.png" alt="Bash" decoding="async"></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -332,6 +350,27 @@
       const open = menu.classList.toggle('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+
+    // Défilement progressif : sans JavaScript, la liste reste accessible.
+    const tools = document.querySelector('.tools');
+    if (tools) {
+      const track = tools.querySelector('.tools-track');
+      const group = tools.querySelector('.tools-group');
+      const toggle = tools.querySelector('.tools-toggle');
+      const copy = group.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      track.append(copy);
+      tools.classList.add('is-animated');
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function syncMotion() { toggle.hidden = motion.matches; }
+      syncMotion();
+      motion.addEventListener('change', syncMotion);
+      toggle.addEventListener('click', () => {
+        const paused = tools.classList.toggle('is-paused');
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.textContent = paused ? 'Reprendre' : 'Pause';
+      });
+    }
   </script>
 </body>
 </html>
